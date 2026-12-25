@@ -2,6 +2,17 @@
 
 Official Homebrew tap for [ShirabeNetwork](https://github.com/ShirabeNetwork) command-line releases.
 
+## Upgrade Kanade servers
+
+**Upgrade all 0.1.0 servers to [0.2.0](https://github.com/ShirabeNetwork/Kanade/releases/tag/v0.2.0) or later.** The old fallback architecture must be treated as unsafe against active probing. Upgrading a client alone leaves the server unchanged.
+
+```sh
+brew update
+brew upgrade shirabenetwork/tap/kanade
+```
+
+On Linux the recommended [dual Envoy deployment](https://github.com/ShirabeNetwork/Kanade/blob/v0.2.0/skills/kanade/references/dual-envoy.md) uses stock Envoy for both public listeners, with Kanade on loopback. Homebrew installs the templates, guide and verifier under `$(brew --prefix kanade)/share/kanade`. Install Envoy separately. Copy and edit the examples in a private configuration directory before switching services. Upgrading the formula does not change running services or rewrite your configuration.
+
 ## Install `kanade`
 
 ```sh
