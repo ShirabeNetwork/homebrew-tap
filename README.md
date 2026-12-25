@@ -11,20 +11,17 @@ brew update
 brew upgrade shirabenetwork/tap/kanade
 ```
 
+If Homebrew reports an untrusted formula during an upgrade, review [the formula](Formula/kanade.rb), run `brew trust --formula shirabenetwork/tap/kanade`, then retry the upgrade.
+
 On Linux the recommended [dual Envoy deployment](https://github.com/ShirabeNetwork/Kanade/blob/v0.2.0/skills/kanade/references/dual-envoy.md) uses stock Envoy for both public listeners, with Kanade on loopback. Homebrew installs the templates, guide and verifier under `$(brew --prefix kanade)/share/kanade`. Install Envoy separately. Copy and edit the examples in a private configuration directory before switching services. Upgrading the formula does not change running services or rewrite your configuration.
 
 ## Install `kanade`
 
 ```sh
-brew tap shirabenetwork/tap
-brew install kanade
-```
-
-Or in a single command:
-
-```sh
 brew install shirabenetwork/tap/kanade
 ```
+
+On [Homebrew 6 and later](https://docs.brew.sh/Tap-Trust), installing by the full name grants trust only to this formula.
 
 ### What gets installed
 
