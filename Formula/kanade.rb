@@ -1,15 +1,15 @@
 class Kanade < Formula
   desc "HTTP/3 proxy on Chromium's network stack with B2ON and UDP"
   homepage "https://github.com/ShirabeNetwork/Kanade"
-  version "0.2.0"
+  version "0.3.0"
   license :cannot_represent
 
   on_macos do
     depends_on macos: :ventura
 
     on_arm do
-      url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.2.0/kanade-client-0.2.0-macos-arm64.tar.gz"
-      sha256 "a0487d9913a8235851c395b04e3e9b51e615362a73d6ac36a3e01fd4e557ba68"
+      url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.3.0/kanade-client-0.3.0-macos-arm64.tar.gz"
+      sha256 "2f076c64b8bee686c56a0f1297ac64de6cdda06b0d3703f8a574a474494e5a9b"
 
       resource "libcronet" do
         url "https://github.com/ShirabeNetwork/Kanade-Cronet/releases/download/v154.0.8037.49-2/libcronet-154.0.8037.49-macos-arm64.tar.gz"
@@ -18,8 +18,8 @@ class Kanade < Formula
     end
 
     on_intel do
-      url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.2.0/kanade-client-0.2.0-macos-x64.tar.gz"
-      sha256 "6c908d96283a9bf0010171ce74c89ee6725434018ecaa4a58dff210dda2c8861"
+      url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.3.0/kanade-client-0.3.0-macos-x64.tar.gz"
+      sha256 "bd188bc94aae3fa9106788ca74730bf05a48592b24308a2f29b25a88bfe3cbb3"
 
       resource "libcronet" do
         url "https://github.com/ShirabeNetwork/Kanade-Cronet/releases/download/v154.0.8037.49-2/libcronet-154.0.8037.49-macos-x64.tar.gz"
@@ -30,8 +30,8 @@ class Kanade < Formula
 
   on_linux do
     on_arm do
-      url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.2.0/kanade-client-0.2.0-linux-arm64.tar.gz"
-      sha256 "5de6fb601350f5378008577ef3ab938018f9c8b21f1c689e67d5b58be5ccdffd"
+      url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.3.0/kanade-client-0.3.0-linux-arm64.tar.gz"
+      sha256 "92165ba086d258cf4798148329ec3e6aefa2bf038f2a7e50e59e7d8f441b5c61"
 
       resource "libcronet" do
         url "https://github.com/ShirabeNetwork/Kanade-Cronet/releases/download/v154.0.8037.49-2/libcronet-154.0.8037.49-linux-arm64.tar.gz"
@@ -39,14 +39,14 @@ class Kanade < Formula
       end
 
       resource "kanade-server" do
-        url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.2.0/kanade-server-0.2.0-linux-arm64.tar.gz"
-        sha256 "890e384fa31a48825e6949dee527a2e6650f870dc4f6dc39dd7fb1f46bed0afd"
+        url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.3.0/kanade-server-0.3.0-linux-arm64.tar.gz"
+        sha256 "39215f295d307bcdeb11744e566233fdbb67ae3c1a0814c2459fb201880c854e"
       end
     end
 
     on_intel do
-      url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.2.0/kanade-client-0.2.0-linux-x64.tar.gz"
-      sha256 "f9e9d794a4b0e830914dedff1148d0319da61fd3c420df062d613bb63ed498f9"
+      url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.3.0/kanade-client-0.3.0-linux-x64.tar.gz"
+      sha256 "c326c2681301fc229fdeff3d8edb0899a0a9548f42abe758c1fb23bf43464f01"
 
       resource "libcronet" do
         url "https://github.com/ShirabeNetwork/Kanade-Cronet/releases/download/v154.0.8037.49-2/libcronet-154.0.8037.49-linux-x64.tar.gz"
@@ -54,8 +54,8 @@ class Kanade < Formula
       end
 
       resource "kanade-server" do
-        url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.2.0/kanade-server-0.2.0-linux-x64.tar.gz"
-        sha256 "4c4526d9583b7b0f678cadb6452b0fbb70a7d6889721dd15c6833543c25e5884"
+        url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.3.0/kanade-server-0.3.0-linux-x64.tar.gz"
+        sha256 "39cae2535360d7eabd97bf775036ea490234b014765616c9a8b42741a7d433c9"
       end
     end
   end
@@ -71,7 +71,7 @@ class Kanade < Formula
     if OS.linux?
       resource("kanade-server").stage do
         bin.install "kanade-server"
-        pkgshare.install "server.toml", "envoy.yaml", "envoy-front.yaml", "envoy-front-tcp.yaml"
+        pkgshare.install "server.toml", "envoy-front.yaml", "envoy-front-tcp.yaml"
         pkgshare.install "dual-envoy.md", "verify-deployment.py"
         (pkgshare/"server-licenses").install "licenses/rust-packages.txt"
       end
@@ -81,22 +81,28 @@ class Kanade < Formula
   def caveats
     lib_name = OS.mac? ? "libcronet.dylib" : "libcronet.so"
     notes = <<~EOS
-      libcronet (v154.0.8037.49-2) is installed at:
+      Kanade 0.3.0 requires matching clients and servers. Replace old configs
+      and regenerate all links. Both TOML files need min_version = "0.3.0"
+      above the first table. Use b2on or b2on+recovery.
+      Check Shirabe support before changing shared servers.
+
+      Find libcronet (v154.0.8037.49-2) at the following path.
         #{opt_libexec}/libcronet/#{lib_name}
 
-      Set this path in your client.toml:
+      Set the library path in client.toml.
         [cronet]
         library = "#{opt_libexec}/libcronet/#{lib_name}"
 
-      Sample configuration and license texts (AGPL-3.0 + No Capture):
+      Find sample configurations and license texts (AGPL-3.0 + No Capture) here.
         #{opt_pkgshare}
     EOS
     return notes unless OS.linux?
 
     notes + <<~EOS
 
-      Upgrade 0.1.0 servers. Their fallback is unsafe against active probing.
-      The recommended dual Envoy layout requires configuration changes.
+      Linux servers now require two stock Envoy services, a private HTTP/2
+      Unix socket and loopback HTTP/3. Remove [fallback] and regenerate the
+      private HTTP/3 YAML. Keep the new YAML and share links confidential.
       Read #{opt_pkgshare}/dual-envoy.md before switching the public listeners.
     EOS
   end
@@ -105,14 +111,24 @@ class Kanade < Formula
     lib_name = OS.mac? ? "libcronet.dylib" : "libcronet.so"
     assert_path_exists libexec/"libcronet"/lib_name
     assert_match version.to_s, shell_output("#{bin}/kanade-client --version")
-    output = shell_output(
-      "#{bin}/kanade-client --from-uri 'kanade://alice:secret@proxy.example.org:443?loss=b2on' --print-config",
-    )
-    assert_match 'name = "proxy.example.org"', output
-    assert_match 'loss = "b2on"', output
+    assert_match 'min_version = "0.3.0"', (pkgshare/"client.toml").read
+    ENV.delete "KANADE_URI"
+    read_link = "#{bin}/kanade-client --from-uri - --print-config 2>&1"
+    endpoint = "kanade://alice:secret@proxy.example.org:443"
+    %w[b2on b2on+recovery].each do |mode|
+      query = "min_version=0.3.0&loss=#{mode.sub("+", "%2B")}"
+      output = pipe_output(read_link, "#{endpoint}?#{query}", 0)
+      assert_match 'min_version = "0.3.0"', output
+      assert_match 'name = "proxy.example.org"', output
+      assert_match "loss = \"#{mode}\"", output
+    end
+    assert_match "min_version", pipe_output(read_link, "#{endpoint}?loss=b2on", 1)
+    assert_match "loss must be", pipe_output(read_link, "#{endpoint}?min_version=0.3.0&loss=recovery", 1)
     if OS.linux?
       assert_match version.to_s, shell_output("#{bin}/kanade-server --version")
-      %w[server.toml envoy.yaml envoy-front.yaml envoy-front-tcp.yaml dual-envoy.md verify-deployment.py].each do |file|
+      assert_match 'min_version = "0.3.0"', (pkgshare/"server.toml").read
+      assert_match "kanade-version", (pkgshare/"envoy-front.yaml").read
+      %w[envoy-front.yaml envoy-front-tcp.yaml dual-envoy.md verify-deployment.py].each do |file|
         assert_path_exists pkgshare/file
       end
       assert_path_exists pkgshare/"server-licenses/rust-packages.txt"

@@ -2,9 +2,13 @@
 
 Official Homebrew tap for [ShirabeNetwork](https://github.com/ShirabeNetwork) command-line releases.
 
-## Upgrade Kanade servers
+## Upgrade to Kanade 0.3.0
 
-**Upgrade all 0.1.0 servers to [0.2.0](https://github.com/ShirabeNetwork/Kanade/releases/tag/v0.2.0) or later.** The old fallback architecture must be treated as unsafe against active probing. Upgrading a client alone leaves the server unchanged.
+**[Kanade 0.3.0](https://github.com/ShirabeNetwork/Kanade/releases/tag/v0.3.0) is a breaking security upgrade.** The 0.1.0 server fallback is unsafe against active probing. Plan the switch for the server and all its clients together. The standalone 0.3.0 programs work together. If anyone uses Shirabe, wait for a Shirabe release that explicitly supports this wire revision before switching the server.
+
+- Start from the new templates. Both TOML files require `min_version = "0.3.0"` above the first table. Regenerate all `kanade://` links. Keep them private.
+- Use `b2on` (default) or `b2on+recovery`. The client always requests B2ON on the main connection. Old links, the standalone `recovery` mode and the previous UDP and repair formats are incompatible.
+- Linux servers require the [dual Envoy layout](https://github.com/ShirabeNetwork/Kanade/blob/v0.3.0/skills/kanade/references/dual-envoy.md). Install stock Envoy separately. Use the private HTTP/2 Unix socket and loopback HTTP/3. Remove `[fallback]` and regenerate the private HTTP/3 YAML.
 
 ```sh
 brew update
@@ -13,7 +17,7 @@ brew upgrade shirabenetwork/tap/kanade
 
 If Homebrew reports an untrusted formula during an upgrade, review [the formula](Formula/kanade.rb), run `brew trust --formula shirabenetwork/tap/kanade`, then retry the upgrade.
 
-On Linux the recommended [dual Envoy deployment](https://github.com/ShirabeNetwork/Kanade/blob/v0.2.0/skills/kanade/references/dual-envoy.md) uses stock Envoy for both public listeners, with Kanade on loopback. Homebrew installs the templates, guide and verifier under `$(brew --prefix kanade)/share/kanade`. Install Envoy separately. Copy and edit the examples in a private configuration directory before switching services. Upgrading the formula does not change running services or rewrite your configuration.
+Homebrew installs examples under `$(brew --prefix kanade)/share/kanade`. Linux packages also include both Envoy templates, `dual-envoy.md` and `verify-deployment.py`. Copy the examples to a private configuration directory before editing. The formula leaves existing configurations and running services unchanged.
 
 ## Install `kanade`
 
