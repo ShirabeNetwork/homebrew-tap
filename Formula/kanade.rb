@@ -1,64 +1,65 @@
 class Kanade < Formula
   desc "HTTP/3 proxy on Chromium's network stack with B2ON and UDP"
   homepage "https://github.com/ShirabeNetwork/Kanade"
-  version "0.3.0"
   license :cannot_represent
 
   on_macos do
     depends_on macos: :ventura
 
     on_arm do
-      url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.3.0/kanade-client-0.3.0-macos-arm64.tar.gz"
-      sha256 "2f076c64b8bee686c56a0f1297ac64de6cdda06b0d3703f8a574a474494e5a9b"
+      url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.3.1/kanade-client-0.3.1-macos-arm64.tar.gz"
+      sha256 "f759297e33adc7b77b118a9ad7a1089c6fa6b843ad06c62a7b882fb3e42a4488"
 
       resource "libcronet" do
-        url "https://github.com/ShirabeNetwork/Kanade-Cronet/releases/download/v154.0.8037.49-2/libcronet-154.0.8037.49-macos-arm64.tar.gz"
-        sha256 "85c2099baa1b58fc26195a26a5750d9c5c39250db4a44040c7a74e4cd96fccb0"
+        url "https://github.com/ShirabeNetwork/Kanade-Cronet/releases/download/v154.0.8037.49-3/libcronet-154.0.8037.49-macos-arm64.tar.gz"
+        sha256 "6285b3de6d5e7ce103e16921317cf8cd44c87ec596953963c48807e6853c8b6e"
       end
     end
 
     on_intel do
-      url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.3.0/kanade-client-0.3.0-macos-x64.tar.gz"
-      sha256 "bd188bc94aae3fa9106788ca74730bf05a48592b24308a2f29b25a88bfe3cbb3"
+      url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.3.1/kanade-client-0.3.1-macos-x64.tar.gz"
+      sha256 "1010aea13a1fd93f81b7dcdea840f64abc99e00d0e3061e8326d44dc0b5ac107"
 
       resource "libcronet" do
-        url "https://github.com/ShirabeNetwork/Kanade-Cronet/releases/download/v154.0.8037.49-2/libcronet-154.0.8037.49-macos-x64.tar.gz"
-        sha256 "dc46ab62b38f7a6a8d9f3062c49d6d2ef8c2bc5703d02236e73fb907dae10bb6"
+        url "https://github.com/ShirabeNetwork/Kanade-Cronet/releases/download/v154.0.8037.49-3/libcronet-154.0.8037.49-macos-x64.tar.gz"
+        sha256 "42df01c77e39d6e1ccd8bc4eeee4b83298455a8d4e344caa1a74cdc5b7bafede"
       end
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.3.0/kanade-client-0.3.0-linux-arm64.tar.gz"
-      sha256 "92165ba086d258cf4798148329ec3e6aefa2bf038f2a7e50e59e7d8f441b5c61"
+      url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.3.1/kanade-client-0.3.1-linux-arm64.tar.gz"
+      sha256 "74e03e7a11bff0e7c628ba1f993a61fcdeb38923da1f57baf1a85aed9371939e"
 
       resource "libcronet" do
-        url "https://github.com/ShirabeNetwork/Kanade-Cronet/releases/download/v154.0.8037.49-2/libcronet-154.0.8037.49-linux-arm64.tar.gz"
-        sha256 "36d0d9a26fe43c5fdabd0e2dfbd15b9704b3f0a42cd2eb6bf34c1c074adbb652"
+        url "https://github.com/ShirabeNetwork/Kanade-Cronet/releases/download/v154.0.8037.49-3/libcronet-154.0.8037.49-linux-arm64.tar.gz"
+        sha256 "a5efed3758c4dece0a626081bdd8b434b93d267676d3855ff499a55c6579374d"
       end
 
       resource "kanade-server" do
-        url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.3.0/kanade-server-0.3.0-linux-arm64.tar.gz"
-        sha256 "39215f295d307bcdeb11744e566233fdbb67ae3c1a0814c2459fb201880c854e"
+        url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.3.1/kanade-server-0.3.1-linux-arm64.tar.gz"
+        sha256 "ad00b6636c1ebeb887cad598db2c4c7fa5aecac972ead860324ca9a5e789ee47"
       end
     end
 
     on_intel do
-      url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.3.0/kanade-client-0.3.0-linux-x64.tar.gz"
-      sha256 "c326c2681301fc229fdeff3d8edb0899a0a9548f42abe758c1fb23bf43464f01"
+      url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.3.1/kanade-client-0.3.1-linux-x64.tar.gz"
+      sha256 "73d3f68482f784b66964eb88fbdfcc56b2fbd7e96c500b8d3bd18184b11f6743"
 
       resource "libcronet" do
-        url "https://github.com/ShirabeNetwork/Kanade-Cronet/releases/download/v154.0.8037.49-2/libcronet-154.0.8037.49-linux-x64.tar.gz"
-        sha256 "a91d88109681594d68567a064e56fec0263442b07ba7747b20f461c2d6a8173e"
+        url "https://github.com/ShirabeNetwork/Kanade-Cronet/releases/download/v154.0.8037.49-3/libcronet-154.0.8037.49-linux-x64.tar.gz"
+        sha256 "679b197c2eca30e31128ce5a300764605be8dd72789bebd59ab0b86f4b7091d4"
       end
 
       resource "kanade-server" do
-        url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.3.0/kanade-server-0.3.0-linux-x64.tar.gz"
-        sha256 "39cae2535360d7eabd97bf775036ea490234b014765616c9a8b42741a7d433c9"
+        url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.3.1/kanade-server-0.3.1-linux-x64.tar.gz"
+        sha256 "c713791c45fe46b6a4a02da54f3f3fd0d912a32f6ab0b3492814b2d44135239c"
       end
     end
   end
+
+  conflicts_with "shirabenetwork/tap/kanade-beta", because: "both install the same programs"
 
   def install
     bin.install "kanade-client"
@@ -81,12 +82,12 @@ class Kanade < Formula
   def caveats
     lib_name = OS.mac? ? "libcronet.dylib" : "libcronet.so"
     notes = <<~EOS
-      Kanade 0.3.0 requires matching clients and servers. Replace old configs
-      and regenerate all links. Both TOML files need min_version = "0.3.0"
-      above the first table. Use b2on or b2on+recovery.
+      Coming from a version before 0.3.0, upgrade clients and servers together,
+      replace old configs and regenerate all links. Both TOML files need
+      min_version = "0.3.0" above the first table. Use b2on or b2on+recovery.
       Check Shirabe support before changing shared servers.
 
-      Find libcronet (v154.0.8037.49-2) at the following path.
+      Find libcronet (v154.0.8037.49-3) at the following path.
         #{opt_libexec}/libcronet/#{lib_name}
 
       Set the library path in client.toml.
@@ -122,6 +123,8 @@ class Kanade < Formula
       assert_match 'name = "proxy.example.org"', output
       assert_match "loss = \"#{mode}\"", output
     end
+    relay = "kanade://alice:secret@192.0.2.1:8443?min_version=0.3.0&loss=b2on&sni=proxy.example.org"
+    assert_match 'sni = "proxy.example.org"', pipe_output(read_link, relay, 0)
     assert_match "min_version", pipe_output(read_link, "#{endpoint}?loss=b2on", 1)
     assert_match "loss must be", pipe_output(read_link, "#{endpoint}?min_version=0.3.0&loss=recovery", 1)
     if OS.linux?

@@ -1,0 +1,34 @@
+name: test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-26, macos-15-intel, ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: Homebrew/actions/setup-homebrew@main
+      # These read the text of the formulas, so once is enough.
+      - if: matrix.runner == 'ubuntu-24.04'
+        run: |
+          brew style shirabenetwork/tap
+          brew audit --strict --online shirabenetwork/tap/kanade shirabenetwork/tap/kanade-beta
+      # Only one of them can be there.
+      - if: ${{ !cancelled() }}
+        run: |
+          for formula in kanade kanade-beta; do
+              brew install "shirabenetwork/tap/$formula"
+              brew test --verbose "shirabenetwork/tap/$formula"
+              brew info "shirabenetwork/tap/$formula"
+              ls "$(brew --prefix "$formula")"/libexec/libcronet/libcronet.*
+              brew uninstall "$formula"
+          done
