@@ -54,7 +54,7 @@ library = "/opt/homebrew/opt/kanade/libexec/libcronet/libcronet.dylib" # run `br
 `update.py` writes the addresses and checksums of a release into a formula. A stable release goes into both formulas, a beta only into `kanade-beta`. The last argument is the release of [Kanade-Cronet](https://github.com/ShirabeNetwork/Kanade-Cronet/releases) to install with it, `v154.0.8037.49-3` or later. Homebrew cannot install older ones on Intel Macs.
 
 ```sh
-python3 update.py kanade-beta 0.4.0-beta v154.0.8037.49-3
+python3 update.py kanade-beta 0.4.1-beta v154.0.8037.49-3
 ```
 
 Push it to a branch first. The workflow installs and tests both on macOS and Linux.
