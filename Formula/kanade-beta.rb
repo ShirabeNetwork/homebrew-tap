@@ -7,8 +7,8 @@ class KanadeBeta < Formula
     depends_on macos: :ventura
 
     on_arm do
-      url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.4.1-beta/kanade-client-0.4.1-beta-macos-arm64.tar.gz"
-      sha256 "5e17e8eb9fbca7fd5ba76d3bbbeb61def56776f703d3b40cc21263c4563197e9"
+      url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.4.2-beta/kanade-client-0.4.2-beta-macos-arm64.tar.gz"
+      sha256 "8f8da4e0f781e2d48d4bc63fcf3f1943b13e77c2fa439bccaecc44f846db6d67"
 
       resource "libcronet" do
         url "https://github.com/ShirabeNetwork/Kanade-Cronet/releases/download/v154.0.8037.49-3/libcronet-154.0.8037.49-macos-arm64.tar.gz"
@@ -17,8 +17,8 @@ class KanadeBeta < Formula
     end
 
     on_intel do
-      url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.4.1-beta/kanade-client-0.4.1-beta-macos-x64.tar.gz"
-      sha256 "186281cc0670d7adb3940e39f7a110159838daa05766e8fe33839dcbe8e3292a"
+      url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.4.2-beta/kanade-client-0.4.2-beta-macos-x64.tar.gz"
+      sha256 "54c096d593bb850922414c2b0f6f46a93c3c46bad980cf043cd693fb12871ca1"
 
       resource "libcronet" do
         url "https://github.com/ShirabeNetwork/Kanade-Cronet/releases/download/v154.0.8037.49-3/libcronet-154.0.8037.49-macos-x64.tar.gz"
@@ -29,8 +29,8 @@ class KanadeBeta < Formula
 
   on_linux do
     on_arm do
-      url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.4.1-beta/kanade-client-0.4.1-beta-linux-arm64.tar.gz"
-      sha256 "7409c1d5706fd4554919646d58a2c88c8411c20823c6b4d215fef547c5e8578f"
+      url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.4.2-beta/kanade-client-0.4.2-beta-linux-arm64.tar.gz"
+      sha256 "35b157c7662fc15693e02549810fa1872ce3fffa55b94781bb35be444a6a0747"
 
       resource "libcronet" do
         url "https://github.com/ShirabeNetwork/Kanade-Cronet/releases/download/v154.0.8037.49-3/libcronet-154.0.8037.49-linux-arm64.tar.gz"
@@ -38,14 +38,14 @@ class KanadeBeta < Formula
       end
 
       resource "kanade-server" do
-        url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.4.1-beta/kanade-server-0.4.1-beta-linux-arm64.tar.gz"
-        sha256 "6ce68556d1601b3b2cb951fa96c15c603cfeff2dc97c872f626737d12023bdf2"
+        url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.4.2-beta/kanade-server-0.4.2-beta-linux-arm64.tar.gz"
+        sha256 "4da9ed374ccc2f13e7483ed206e18efd8b6f1613609fd7f1923009b692f68ed0"
       end
     end
 
     on_intel do
-      url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.4.1-beta/kanade-client-0.4.1-beta-linux-x64.tar.gz"
-      sha256 "88cd2acff79e1638272ba0013d396a3b3cc711ce09cb6ee9bb42a0846ed6bdc7"
+      url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.4.2-beta/kanade-client-0.4.2-beta-linux-x64.tar.gz"
+      sha256 "c9bb936ea4e92eb2c46e2e84c4037a890cedb03867beafeb43db493c0b8e1d48"
 
       resource "libcronet" do
         url "https://github.com/ShirabeNetwork/Kanade-Cronet/releases/download/v154.0.8037.49-3/libcronet-154.0.8037.49-linux-x64.tar.gz"
@@ -53,8 +53,8 @@ class KanadeBeta < Formula
       end
 
       resource "kanade-server" do
-        url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.4.1-beta/kanade-server-0.4.1-beta-linux-x64.tar.gz"
-        sha256 "ab99593cf32a01f04d86bfa3bd91d140f0f45ffce2d9110b19cf8b389afded2c"
+        url "https://github.com/ShirabeNetwork/Kanade/releases/download/v0.4.2-beta/kanade-server-0.4.2-beta-linux-x64.tar.gz"
+        sha256 "ce1c30195bf538381378044f14078188b49f85c124a32453e1a87a763ffe30e3"
       end
     end
   end
